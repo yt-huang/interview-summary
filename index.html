@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>面试总结优化台</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="noise"></div>
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">INTERVIEW OPS · 云原生求职复盘系统</div>
+        <h1>把每一次面试，沉淀成下一次的胜率。</h1>
+        <p>记录公司、岗位、JD、面试问题与原始回答；后端写入 MySQL；一键分析优势、短板、关键词和下一轮优化话术。</p>
+      </div>
+      <div class="hero-card">
+        <span>当前策略</span>
+        <strong>云原生 + GPU/AI Infra + 安全测试</strong>
+        <small>每次面试后 10 分钟复盘，形成可复用回答库。</small>
+      </div>
+    </section>
+
+    <section id="loginPanel" class="login panel">
+      <h2>登录</h2>
+      <p>默认复用服务器环境中的管理员账号；也可以注册个人账号。</p>
+      <div class="form-grid two">
+        <label>账号<input id="username" value="admin@cpaas.io" /></label>
+        <label>密码<input id="password" type="password" placeholder="输入部署环境密码" /></label>
+      </div>
+      <div class="actions">
+        <button id="loginBtn">登录</button>
+        <button id="registerBtn" class="ghost">注册</button>
+      </div>
+      <div id="authMsg" class="msg"></div>
+    </section>
+
+    <section id="app" class="app hidden">
+      <aside class="sidebar panel">
+        <div class="side-top">
+          <div>
+            <div class="eyebrow">DATABASE</div>
+            <h2>面试库</h2>
+          </div>
+          <button id="newBtn" class="small">+ 新建</button>
+        </div>
+        <div id="stats" class="stats"></div>
+        <div id="interviewList" class="list"></div>
+      </aside>
+
+      <section class="workspace">
+        <form id="interviewForm" class="panel editor">
+          <div class="editor-head">
+            <div>
+              <div class="eyebrow">INTERVIEW BRIEF</div>
+              <h2 id="formTitle">新增面试总结</h2>
+            </div>
+            <div class="actions">
+              <button type="button" id="analyzeBtn" class="accent">分析优化</button>
+              <button type="submit">保存</button>
+            </div>
+          </div>
+          <input type="hidden" id="interviewId" />
+          <div class="form-grid three">
+            <label>公司<input id="company" placeholder="如：某云原生平台公司" required /></label>
+            <label>岗位<input id="position" placeholder="云原生测试 / AI Infra QA" required /></label>
+            <label>日期<input id="interview_date" type="date" /></label>
+            <label>轮次<input id="round_name" placeholder="一面/二面/HR" /></label>
+            <label>形式<input id="interview_type" placeholder="视频/电话/现场" /></label>
+            <label>状态<select id="result_status"><option>进行中</option><option>待反馈</option><option>通过</option><option>未通过</option><option>放弃</option></select></label>
+          </div>
+          <label>岗位 JD / 要求<textarea id="jd_text" rows="5" placeholder="粘贴招聘 JD，系统会提取关键词"></textarea></label>
+          <label>原始面试记录<textarea id="raw_notes" rows="8" placeholder="直接把面试官问题、你的回答、追问、卡住的点贴进来。每行一个问题更好。"></textarea></label>
+
+          <div class="questions-head">
+            <h3>问题与回答</h3>
+            <button type="button" id="addQuestionBtn" class="small ghost">+ 添加问题</button>
+          </div>
+          <div id="questionsBox" class="questions"></div>
+        </form>
+
+        <section class="panel analysis">
+          <div class="analysis-head">
+            <div>
+              <div class="eyebrow">OPTIMIZATION</div>
+              <h2>分析结果</h2>
+            </div>
+            <div id="score" class="score">--</div>
+          </div>
+          <div id="analysisBox" class="analysis-grid empty">
+            <p>保存面试记录后点击「分析优化」。这里会生成：匹配度评分、关键词、优势、短板、后续行动和每题优化回答。</p>
+          </div>
+        </section>
+      </section>
+    </section>
+  </main>
+  <div id="toast" class="toast"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>

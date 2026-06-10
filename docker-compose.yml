@@ -1,0 +1,19 @@
+services:
+  interview-summary:
+    build: .
+    image: ghcr.io/yt-huang/interview-summary:latest
+    container_name: interview-summary
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "8030:8030"
+    environment:
+      PORT: "8030"
+      MYSQL_HOST: ${DB_HOST:-host.docker.internal}
+      MYSQL_PORT: ${DB_PORT:-3306}
+      MYSQL_DB: ${DB_NAME:-learning_tracker}
+      MYSQL_USER: ${DB_USER:-lt_user}
+      MYSQL_PASS: ${DB_PASSWORD}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin@cpaas.io}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
